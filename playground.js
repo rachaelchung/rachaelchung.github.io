@@ -299,4 +299,19 @@ const playgroundItems = [
     how: 'Knee mill and lathe for the steel board and plastic pieces, following CAD designs and machining techniques learned in class.',
     gallery: ['images/ticTacToe/1.jpg', 'images/ticTacToe/2.jpg'],
   },
+  {
+    slug: 'rhythmGame',
+    name: 'Rhythm Game',
+    when: 'fall 2026',
+    short: 'Repeat the rhythm back and win the game!',
+    image: 'images/rhythmGameTitle.jpg',
+    alt: 'Rhythm Game',
+    tags: ['game', 'electronics', 'hardware'],
+    who: 'solo, for 24-251',
+    what: 'A game where the player has to repeat back the rhythm of the lights as accurately as possible to win.',
+    why: 'To create a game fit for Carnival, where multiple users play it consecutively and the game resets on it\'s own.',
+    how: 'Arduino Uno, breadboard, LEDs, a photoresistor, and servo motors.',
+    embed: { src: 'https://www.youtube.com/embed/PmBFNLp6f_4?si=wJUDW_LdVLepdmRc', title: 'Rhythm Game Demo Video' },
+    link: { label: 'see the code on GitHub', url: 'https://github.com/rachaelchung/rhythmGame' }
+  },
 ];
