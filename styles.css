@@ -55,9 +55,9 @@
   --text-base: 1.05rem;
   --text-lg: 1.2rem;
   --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-  --text-3xl: 2.6rem;
-  --text-4xl: 3.4rem;
+  --text-2xl: clamp(1.6rem, 4vw, 2rem);
+  --text-3xl: clamp(1.9rem, 5vw, 2.6rem);
+  --text-4xl: clamp(2.3rem, 6vw, 3.4rem);
   --text-display: clamp(3.5rem, 12vw, 9rem);
 
   --leading-tight: 1.15;
@@ -449,9 +449,6 @@ ul, ol { list-style: none; }
 }
 .site-nav__indicator.is-visible { opacity: 1; }
 
-@media (prefers-reduced-motion: reduce) {
-  .site-nav__indicator { transition: none; }
-}
 
 .party-button {
   position: fixed;
@@ -655,12 +652,14 @@ ul, ol { list-style: none; }
   height: 1.3em;
   width: auto;
   will-change: transform;
+  flex: none;
+  max-width: none;
 }
 
 /* Row offsets — the second row hangs down and to the right. These assume
    letter SVGs cropped tight to the ink; loosen them if yours have padding. */
 #first-name { margin-bottom: -0.04em; margin-left: 4.7em; }
-#last-name  { margin-top: -0.7em; margin-left: 5.6em; }
+#last-name  { margin-top: -0.7em; margin-left: 6.4em; }
 
 /* Per-letter kerning nudges. */
 .letter-r  { margin-right: -0.07em; }
@@ -736,10 +735,6 @@ body { position: relative; }
   stroke-dashoffset: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scroll-doodle path { stroke-dashoffset: 0; }  /* just show the finished line */
-}
-
 /* 09. About preview strip -------------------------------------------- */
 .about-strip {
   display: grid;
@@ -784,11 +779,8 @@ body { position: relative; }
    auto-fit grid drifts to four and the "hand of cards" idea falls apart. */
 .deck {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-6);
-}
-@media (min-width: 900px) {
-  .deck { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* rotations */
@@ -1199,13 +1191,6 @@ body { position: relative; }
   object-fit: cover;
 }
 
-@media (max-width: 600px) {
-  .polaroid { width: calc(50% - 1rem); }   /* tidy 2x2 grid on phones */
-}
-@media (prefers-reduced-motion: reduce) {
-  .polaroid { transition: none; }
-}
-
 /* Modal */
 .modal__panel--photo {
   max-width: 560px;
@@ -1337,10 +1322,6 @@ body { position: relative; }
   translate: -50% 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ask-chip__tip { transition: opacity var(--dur-fast) ease; translate: -50% 0; }
-}
-
 /* 14. Project detail pages ----------------------------------------- */
 .project-hero { padding: calc(var(--space-9) + 20px) 0 var(--space-7); background: var(--color-bg-light); }
 .project-hero .tag-list { margin-top: var(--space-5); }
@@ -1425,6 +1406,9 @@ body { position: relative; }
 .reveal.is-in { opacity: 1; translate: 0 0; }
 
 /* 16. Responsive -------------------------------------------------- */
+/* Breakpoints: 1024 (tablet), 768 (phone landscape/small tablet), 480 (small phone) */
+
+/* ---- tablet ---- */
 @media (max-width: 1024px) {
   .playground-promo,
   .about-split,
@@ -1432,13 +1416,21 @@ body { position: relative; }
   .modal__body { grid-template-columns: 1fr; }
 }
 
+
+@media (max-width: 900px) {
+  .fx-hint { display: none; }
+  .deck { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---- phone ---- */
 @media (max-width: 768px) {
   :root {
     --space-9: 3.5rem;
     --space-8: 2.5rem;
-    --text-4xl: 2.3rem;
-    --text-3xl: 1.9rem;
   }
+
+  #first-name { margin-left: 4.7em; }
+  #last-name  { margin-left: 6.4em; }
 
   .site-nav { padding: var(--space-3); }
   .site-nav__links { padding: var(--space-1); }
@@ -1448,7 +1440,7 @@ body { position: relative; }
   .hand-lettered-name { font-size: clamp(50px, 15vw, 96px); }
 
   .about-strip { grid-template-columns: 1fr; gap: var(--space-6); }
-  .about-strip__photo { max-width: 220px; }
+  .about-strip__photo { max-width: 220px; justify-self: center; }
 
   .section__head { flex-direction: column; align-items: flex-start; }
 
@@ -1466,13 +1458,85 @@ body { position: relative; }
   .party-button { right: var(--space-4); bottom: var(--space-4); }
 
   .spec-sheet { padding: var(--space-5); }
+
+  .filter-bar__row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 2px 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-bar__row::-webkit-scrollbar { display: none; }
+  .filter-bar__row .chip { flex: none; }
+  .filter-bar__count { display: none; }
 }
 
-/* Touch devices cannot hover, so tapping a card flips it via main.js. */
+@media (max-width: 600px) {
+  .polaroid { width: calc(50% - 1rem); }   /* tidy 2x2 grid on phones */
+  .archive-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .archive-grid .pcard { aspect-ratio: 3 / 4; }
+
+  /* strip the card down to image + title */
+  .archive-grid .pcard__index,
+  .archive-grid .pcard__suit,
+  .archive-grid .pcard__tags { display: none; }
+
+  .archive-grid .pcard__face { border-width: 3px; border-radius: var(--radius-md); }
+  .archive-grid .pcard__media { margin: var(--space-2) var(--space-2) 0; }
+  .archive-grid .pcard__caption { padding: var(--space-2) var(--space-3) var(--space-3); }
+  .archive-grid .pcard__title { font-size: var(--text-sm); }
+
+  .pcard__back-body .btn {
+    align-self: flex-end;          /* tuck it in the bottom-right corner */
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 0;                  /* hides the label text */
+    border-width: 2px;
+    border-radius: 50%;
+  }
+
+  .pcard__back-body .btn::after {
+    content: '→';
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  /* avoid a double arrow if your button markup already includes one */
+  .pcard__back-body .btn .btn__arrow { display: none; }
+}
+
+/* ---- small phone ---- */
+@media (max-width: 480px) {
+  .deck { grid-template-columns: 1fr; }          /* 2 cols of 5/7 cards is tiny at 375px */
+  .archive-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .container { padding: 0 var(--space-4); }
+  .modal { padding: var(--space-3); }
+  .modal__head, .modal__body { padding: var(--space-4); }
+  .modal__panel--photo .modal__close { top: var(--space-2); right: var(--space-2); }
+  .theme-grid { grid-template-columns: repeat(3, 1fr); }
+  .hi-block { min-height: 60svh; }
+}
+
+/* ---- touch ---- */
 @media (hover: none) {
   .pcard:hover .pcard__inner { transform: none; }
   .pcard.is-flipped .pcard__inner { transform: rotateY(180deg); }
-  .mcard__reveal { translate: 0 0; opacity: 1; }
+  /* .mcard__reveal { translate: 0 0; opacity: 1; } */
+  .chip-button { padding: 0.55rem 0.95rem; }
+  .site-nav__links a {
+  display: block;
+  line-height: 1.2; /* optional: keeps the pill height predictable */ 
+  }
+}
+
+/* ---- reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__indicator { transition: none; }
+  .scroll-doodle path { stroke-dashoffset: 0; }  /* just show the finished line */
+  .polaroid { transition: none; }
+  .ask-chip__tip { transition: opacity var(--dur-fast) ease; translate: -50% 0; }
 }
 
 /* 17. Cursor effects -------------------------------------------------- */
@@ -1533,11 +1597,6 @@ body { position: relative; }
   0%, 100% { transform: translateY(0) rotate(0deg); }
   25%      { transform: translateY(-2px) rotate(-4deg); }
   75%      { transform: translateY(2px) rotate(4deg); }
-}
-
-/* the centered hint would crowd the nav on narrower windows */
-@media (max-width: 900px) {
-  .fx-hint { display: none; }
 }
 
 /* Playground shape trail */
