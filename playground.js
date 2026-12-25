@@ -308,7 +308,7 @@ const playgroundItems = [
     alt: 'Rhythm Game',
     tags: ['game', 'electronics', 'hardware'],
     who: 'solo, for 24-251',
-    what: 'A game where the player has to repeat back the rhythm of the lights as accurately as possible to win.',
+    what: 'A game where the player has to repeat back the rhythm of the lights as accurately as possible to win. Recieved bonus points from my professor for exceptionality.',
     why: 'To create a game fit for Carnival, where multiple users play it consecutively and the game resets on it\'s own.',
     how: 'Arduino Uno, breadboard, LEDs, a photoresistor, and servo motors.',
     embed: { src: 'https://www.youtube.com/embed/PmBFNLp6f_4?si=wJUDW_LdVLepdmRc', title: 'Rhythm Game Demo Video' },
